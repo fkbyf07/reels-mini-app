@@ -613,18 +613,17 @@
         throw new Error('Не найден chat_id (откройте Mini App внутри Telegram)');
       }
 
-      if (!BOT_TOKEN || BOT_TOKEN === '9265458258:AAHUZzA7RToC3tbGFar6a1hpb7E12F92kIE') {
-        throw new Error('Укажите BOT_TOKEN в коде перед отправкой');
+      if (!BOT_TOKEN || BOT_TOKEN === 'ВАШ_ТОКЕН_ОТ_BOTFATHER') {
+        throw new Error('Укажите BOT_TOKEN в коде');
       }
 
-      statusNote.textContent = 'Отправка файла напрямую в Telegram...';
+      statusNote.textContent = 'Отправка файла в Telegram...';
 
       const formData = new FormData();
       formData.append('chat_id', String(chatId));
       formData.append('document', blob, fileName);
 
-      // Запрос идет на api.telegram.org (главный домен telegram.org — это витрина сайта, он не принимает POST с файлами)
-      const apiUrl = 'https://api.telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
+      const apiUrl = 'https://telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
       const response = await fetch(apiUrl, {
         method: 'POST',
         body: formData
@@ -640,10 +639,23 @@
         throw new Error(desc);
       }
 
+      statusNote.textContent = 'Готово! Файл отправлен в чат с ботом';
+
+      const platform = (tg && tg.platform) || '';
+      const isMobile = platform === 'ios' || platform === 'android' || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (tg && typeof tg.showAlert === 'function') {
+        tg.showAlert('Готово! Файл отправлен в чат с ботом', function () {
+          if (isMobile && typeof tg.close === 'function') tg.close();
+        });
+      } else if (isMobile && tg && typeof tg.close === 'function') {
+        setTimeout(function () { tg.close(); }, 700);
+      }
+    }
 
     async function exportPhoto() {
       const sw = imgEl.naturalWidth, sh = imgEl.naturalHeight;
-      if (!sw || !sh) return;
+      if (!sw || !sh) throw new Error('Фото еще не прогрузилось');
       const sz = computeTargetSize(sw, sh);
       exportCanvas.width = sz.w;
       exportCanvas.height = sz.h;
@@ -653,7 +665,7 @@
       const rawBlob = await new Promise(function (res) {
         exportCanvas.toBlob(res, 'image/jpeg', 0.98);
       });
-      if (!rawBlob) throw new Error('Canvas export error');
+      if (!rawBlob) throw new Error('Ошибка рендера Canvas');
       const finalBlob = state.uniq ? await injectFreshJpegSegment(rawBlob) : rawBlob;
       await saveOrShareFile(finalBlob, 'jpg', 'image/jpeg', up.tag);
     }
@@ -677,16 +689,7 @@
     async function exportVideo() {
       const mime = pickVideoMime();
       if (!mime || !exportCanvas.captureStream) {
-        const sw = vidEl.videoWidth, sh = vidEl.videoHeight;
-        const sz = computeTargetSize(sw, sh);
-        exportCanvas.width = sz.w;
-        exportCanvas.height = sz.h;
-        const up = createRandomUniqParams();
-        renderFrameToCanvas(vidEl, sw, sh, sz.w, sz.h, up);
-        const rawBlob = await new Promise(function (res) { exportCanvas.toBlob(res, 'image/jpeg', 0.98); });
-        const finalBlob = state.uniq ? await injectFreshJpegSegment(rawBlob) : rawBlob;
-        await saveOrShareFile(finalBlob, 'jpg', 'image/jpeg', up.tag);
-        return;
+        throw new Error('Браузер не поддерживает запись видео потока');
       }
 
       const workVid = document.createElement('video');
@@ -698,7 +701,7 @@
 
       await new Promise(function (res, rej) {
         workVid.onloadedmetadata = res;
-        workVid.onerror = rej;
+        workVid.onerror = function () { rej(new Error('Не удалось прочитать видеофайл')); };
       });
 
       const sw = workVid.videoWidth, sh = workVid.videoHeight;
@@ -770,20 +773,6 @@
       await saveOrShareFile(finalBlob, ext, cleanMime, up.tag);
     }
 
-    statusNote.textContent = 'Готово! Файл отправлен в чат с ботом';
-
-      const platform = (tg && tg.platform) || '';
-      const isMobile = platform === 'ios' || platform === 'android' || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-      if (tg && typeof tg.showAlert === 'function') {
-        tg.showAlert('Готово! Файл отправлен в чат с ботом', function () {
-          if (isMobile && typeof tg.close === 'function') tg.close();
-        });
-      } else if (isMobile && tg && typeof tg.close === 'function') {
-        setTimeout(function () { tg.close(); }, 700);
-      }
-    }
-
     exportBtn.addEventListener('click', async function () {
       if (state.busy || !state.mediaType) return;
       haptic('medium');
@@ -808,6 +797,6 @@
         progressWrap.classList.remove('visible');
       }
     });
-      </script>
+  </script>
 </body>
 </html>
