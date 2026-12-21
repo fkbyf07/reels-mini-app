@@ -13,7 +13,7 @@
       --hint: var(--tg-theme-hint-color, #8e8e93);
       --btn: var(--tg-theme-button-color, #007aff);
       --btn-text: var(--tg-theme-button-text-color, #ffffff);
-      --border: rgba(128, 128, 128, 0.2);
+      --border: rgba(128, 128, 128, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -24,361 +24,125 @@
       overflow-x: hidden;
       user-select: none;
     }
-    .app {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 14px 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .app { width: 100%; max-width: 480px; margin: 0 auto; padding: 12px 14px 28px; display: flex; flex-direction: column; gap: 12px; }
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pill-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .pill-btn:active { opacity: 0.7; }
     .pill-btn.active { background: var(--btn); color: var(--btn-text); border-color: transparent; }
     .preview-wrap { display: flex; justify-content: center; width: 100%; }
     .stage {
-      position: relative;
-      width: 100%;
-      max-width: 242px;
-      aspect-ratio: 9 / 16;
-      background: #0d0d0f;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s;
+      position: relative; width: 100%; max-width: 240px; aspect-ratio: 9 / 16;
+      background: #0d0d0f; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center;
     }
     .stage.mode-orig { background: #0d0d0f !important; }
-    .media-box {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1;
-    }
-    .media-box img, .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: none;
-    }
+    .media-box { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
+    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: contain; display: none; }
     .stage.mode-fill .media-box img, .stage.mode-fill .media-box video { object-fit: cover; }
     .orig-badge {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      background: rgba(0, 0, 0, 0.6);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 10px;
-      backdrop-filter: blur(4px);
-      white-space: nowrap;
-      pointer-events: none;
-      display: none;
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 4;
+      background: rgba(0,0,0,0.62); color: #fff; font-size: 10px; font-weight: 600;
+      padding: 4px 9px; border-radius: 10px; white-space: nowrap; pointer-events: none; display: none;
     }
     .stage.mode-orig.has-media .orig-badge { display: block; }
     .upload-box {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      cursor: pointer;
-      background: rgba(255, 255, 255, 0.04);
+      position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 18px; cursor: pointer;
     }
     .upload-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      color: #1c1c1e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.92); color: #1c1c1e;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; margin-bottom: 10px;
     }
-    .upload-title { font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
-    .upload-sub { font-size: 11px; color: rgba(255, 255, 255, 0.78); margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    .upload-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .upload-sub { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 4px; }
     .safe-grid { position: absolute; inset: 0; z-index: 5; pointer-events: none; transition: opacity 0.2s; }
     .safe-grid.hidden { opacity: 0; }
-    .sz-top {
-      position: absolute; top: 0; left: 0; right: 0; height: 8%;
-      background: rgba(0, 0, 0, 0.18); border-bottom: 1px dashed rgba(255, 255, 255, 0.65);
-    }
+    .sz-top { position: absolute; top: 0; left: 0; right: 0; height: 8%; background: rgba(0,0,0,0.18); border-bottom: 1px dashed rgba(255,255,255,0.65); }
     .sz-right {
-      position: absolute; right: 0; bottom: 22%; width: 17%; height: 40%;
-      background: rgba(255, 59, 48, 0.2);
-      border-left: 1px dashed rgba(255, 255, 255, 0.75);
-      border-top: 1px dashed rgba(255, 255, 255, 0.75);
-      border-top-left-radius: 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+      position: absolute; right: 0; bottom: 22%; width: 17%; height: 40%; background: rgba(255,59,48,0.2);
+      border-left: 1px dashed rgba(255,255,255,0.75); border-top: 1px dashed rgba(255,255,255,0.75);
+      border-top-left-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
     }
-    .sz-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.8); }
+    .sz-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.8); }
     .sz-bottom {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
-      background: rgba(255, 59, 48, 0.2);
-      border-top: 1px dashed rgba(255, 255, 255, 0.75);
-      padding: 8px 10px;
-      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+      position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: rgba(255,59,48,0.2);
+      border-top: 1px dashed rgba(255,255,255,0.75); padding: 8px 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
     }
-    .sz-tag { font-size: 9px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.3px; }
-    .sz-bar { width: 62%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.6); }
-    .card {
-      background: var(--bg);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
+    .sz-tag { font-size: 9px; font-weight: 700; color: #fff; text-transform: uppercase; }
+    .sz-bar { width: 62%; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.6); }
+    .card { background: var(--bg); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
     .group { display: flex; flex-direction: column; gap: 8px; }
     .label { font-size: 11px; font-weight: 700; color: var(--hint); text-transform: uppercase; letter-spacing: 0.4px; }
-    .seg-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--sec-bg);
-      padding: 3px;
-      border-radius: 11px;
-      gap: 3px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--hint);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 8px 4px;
-      border-radius: 8px;
-      cursor: pointer;
-      line-height: 1.2;
-      text-align: center;
-    }
-    .seg-btn.active {
-      background: var(--bg);
-      color: var(--text);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
-    }
+    .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--sec-bg); padding: 3px; border-radius: 11px; gap: 3px; }
+    .seg-btn { border: none; background: transparent; color: var(--hint); font-size: 11.5px; font-weight: 600; padding: 8px 4px; border-radius: 8px; cursor: pointer; }
+    .seg-btn.active { background: var(--bg); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .color-block { display: none; flex-direction: column; gap: 8px; }
     .color-block.visible { display: flex; }
     .swatches-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .swatch {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(128, 128, 128, 0.3);
-      cursor: pointer;
-      transition: transform 0.15s;
-      flex-shrink: 0;
-    }
-    .swatch.active {
-      transform: scale(1.12);
-      border: 2px solid var(--btn);
-      box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.22);
-    }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(128,128,128,0.3); cursor: pointer; flex-shrink: 0; }
+    .swatch.active { transform: scale(1.12); border: 2px solid var(--btn); box-shadow: 0 0 0 2px rgba(0,122,255,0.22); }
     .custom-color-btn {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--sec-bg);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 16px; border: 1px solid var(--border); background: var(--sec-bg); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .custom-color-btn.active { border-color: var(--btn); box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.18); }
-    .custom-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.35);
-      background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
-    }
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--sec-bg);
-      border-radius: 12px;
-    }
+    .custom-color-btn.active { border-color: var(--btn); box-shadow: 0 0 0 2px rgba(0,122,255,0.18); }
+    .custom-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.35); background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: var(--sec-bg); border-radius: 12px; }
     .switch-title { font-size: 13px; font-weight: 600; }
     .switch-sub { font-size: 11px; color: var(--hint); margin-top: 2px; line-height: 1.3; }
     .toggle { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
     .toggle input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; inset: 0; cursor: pointer;
-      background: rgba(120, 120, 128, 0.32); border-radius: 26px; transition: 0.2s;
-    }
-    .slider::before {
-      content: ""; position: absolute; width: 20px; height: 20px;
-      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
-    }
+    .slider { position: absolute; inset: 0; cursor: pointer; background: rgba(120,120,128,0.32); border-radius: 26px; transition: 0.2s; }
+    .slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
     .toggle input:checked + .slider { background: var(--btn); }
     .toggle input:checked + .slider::before { transform: translateX(20px); }
-    .main-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: var(--btn);
-      color: var(--btn-text);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
+    .main-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--btn); color: var(--btn-text); font-size: 15px; font-weight: 600; cursor: pointer; }
     .main-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .progress-wrap { display: none; width: 100%; height: 6px; background: var(--sec-bg); border-radius: 4px; overflow: hidden; }
     .progress-wrap.visible { display: block; }
     .progress-bar { height: 100%; width: 0%; background: var(--btn); transition: width 0.1s linear; }
     .note { font-size: 11px; color: var(--hint); text-align: center; line-height: 1.35; min-height: 15px; }
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.48);
-      z-index: 100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
     .sheet-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg);
-      border-radius: 22px 22px 0 0;
-      padding: 16px 16px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.22);
-    }
-    .sheet-head { display: flex; justify-content: space-between; align-items: center; }
+    .sheet { width: 100%; max-width: 480px; background: var(--bg); border-radius: 22px 22px 0 0; padding: 16px 16px 26px; display: flex; flex-direction: column; gap: 14px; }
     .sheet-title { font-size: 15px; font-weight: 700; }
-    .sv-wrap {
-      position: relative;
-      width: 100%;
-      height: 175px;
-border-radius: 12px;
-overflow: hidden;
-touch-action: none;
-border: 1px solid var(--border);
-}
-#svCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
-.sv-cursor {
-position: absolute;
-width: 18px;
-height: 18px;
-border-radius: 50%;
-border: 2.5px solid #fff;
-box-shadow: 0 0 4px rgba(0, 0, 0, 0.65);
-transform: translate(-50%, -50%);
-pointer-events: none;
-top: 0;
-left: 100%;
-}
-.hue-wrap {
-position: relative;
-width: 100%;
-height: 22px;
-border-radius: 11px;
-background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
-touch-action: none;
-cursor: pointer;
-}
-.hue-thumb {
-position: absolute;
-top: 50%;
-left: 0%;
-width: 24px;
-height: 24px;
-border-radius: 50%;
-background: #fff;
-border: 2px solid rgba(0, 0, 0, 0.2);
-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-transform: translate(-50%, -50%);
-pointer-events: none;
-}
-.hex-row { display: flex; align-items: center; gap: 10px; }
-.color-preview-box {
-width: 42px;
-height: 42px;
-border-radius: 10px;
-border: 1px solid var(--border);
-flex-shrink: 0;
-}
-.hex-input {
-flex: 1;
-height: 42px;
-padding: 0 12px;
-border-radius: 10px;
-border: 1px solid var(--border);
-background: var(--sec-bg);
-color: var(--text);
-font-size: 15px;
-font-weight: 600;
-font-family: monospace;
-text-transform: uppercase;
-outline: none;
-}
-.hex-input:focus { border-color: var(--btn); }
-#fileInput, #exportCanvas { display: none; }
-    </style>
-    <script src="index.js" defer></script>  
+    .sv-wrap { position: relative; width: 100%; height: 170px; border-radius: 12px; overflow: hidden; touch-action: none; border: 1px solid var(--border); }
+    #svCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .sv-cursor { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,0.65); transform: translate(-50%, -50%); pointer-events: none; top: 0; left: 100%; }
+    .hue-wrap { position: relative; width: 100%; height: 22px; border-radius: 11px; background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%); touch-action: none; cursor: pointer; }
+    .hue-thumb { position: absolute; top: 50%; left: 0%; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid rgba(0,0,0,0.2); box-shadow: 0 2px 6px rgba(0,0,0,0.3); transform: translate(-50%, -50%); pointer-events: none; }
+    .hex-row { display: flex; align-items: center; gap: 10px; }
+    .color-preview-box { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0; }
+    .hex-input { flex: 1; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--sec-bg); color: var(--text); font-size: 15px; font-weight: 600; font-family: monospace; text-transform: uppercase; outline: none; }
+    .file-hidden { position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px; opacity: 0; }
+    #exportCanvas { display: none; }
+  </style>
+</head>
 <body>
+  <input type="file" id="fileInput" class="file-hidden" accept="image/*,video/*" />
+
   <div class="app">
     <div class="top-bar">
-      <button type="button" class="pill-btn" id="pickBtn">Загрузить медиа</button>
+      <label for="fileInput" class="pill-btn" id="pickBtn">Загрузить медиа</label>
       <button type="button" class="pill-btn active" id="gridBtn">Safe Zones</button>
     </div>
 
     <div class="preview-wrap">
       <div class="stage mode-orig" id="stage">
-        <div class="orig-badge">Превью в ленте Reels (экспорт без полей)</div>
+        <div class="orig-badge">Превью Reels (экспорт без полей)</div>
 
         <div class="media-box">
           <img id="imgEl" alt="" />
           <video id="vidEl" playsinline muted loop></video>
         </div>
 
-        <div class="upload-box" id="uploadBox">
+        <label for="fileInput" class="upload-box" id="uploadBox">
           <div class="upload-icon">+</div>
           <div class="upload-title">Загрузить фото или видео</div>
           <div class="upload-sub">Подготовка под Reels 1080p</div>
-        </div>
+        </label>
 
         <div class="safe-grid" id="safeGrid">
           <div class="sz-top"></div>
@@ -408,12 +172,12 @@ outline: none;
       <div class="color-block" id="colorBlock">
         <span class="label">Цвет фона</span>
         <div class="swatches-row" id="swatchesRow">
-          <button type="button" class="swatch active" data-color="#000000" style="background:#000000" title="Черный"></button>
-          <button type="button" class="swatch" data-color="#FFFFFF" style="background:#FFFFFF" title="Белый"></button>
-          <button type="button" class="swatch" data-color="#FAF6F0" style="background:#FAF6F0" title="Молочный"></button>
-          <button type="button" class="swatch" data-color="#2C2C2E" style="background:#2C2C2E" title="Графитовый"></button>
-          <button type="button" class="swatch" data-color="#EAE0D5" style="background:#EAE0D5" title="Бежевый"></button>
-          <button type="button" class="swatch" data-color="#E8CFC8" style="background:#E8CFC8" title="Пыльно-розовый"></button>
+          <button type="button" class="swatch active" data-color="#000000" style="background:#000000"></button>
+          <button type="button" class="swatch" data-color="#FFFFFF" style="background:#FFFFFF"></button>
+          <button type="button" class="swatch" data-color="#FAF6F0" style="background:#FAF6F0"></button>
+          <button type="button" class="swatch" data-color="#2C2C2E" style="background:#2C2C2E"></button>
+          <button type="button" class="swatch" data-color="#EAE0D5" style="background:#EAE0D5"></button>
+          <button type="button" class="swatch" data-color="#E8CFC8" style="background:#E8CFC8"></button>
           <button type="button" class="custom-color-btn" id="openSheetBtn">
             <span class="custom-dot" id="customDot"></span>
             <span>Свой цвет</span>
@@ -424,7 +188,7 @@ outline: none;
       <div class="switch-row">
         <div>
           <div class="switch-title">Умная уникализация (1.0x)</div>
-          <div class="switch-sub">Новый микро-зум, свет, зерно и метаданные при каждом экспорте без сдвига скорости</div>
+          <div class="switch-sub">Микро-зум, свет, зерно и метаданные при каждом экспорте без сдвига скорости</div>
         </div>
         <label class="toggle">
           <input type="checkbox" id="uniqToggle" checked />
@@ -443,33 +207,26 @@ outline: none;
 
   <div class="sheet-backdrop" id="colorSheet">
     <div class="sheet">
-      <div class="sheet-head">
-        <span class="sheet-title">Выбор цвета фона</span>
-      </div>
-
+      <span class="sheet-title">Выбор цвета фона</span>
       <div class="sv-wrap" id="svWrap">
-        <canvas id="svCanvas" width="320" height="175"></canvas>
+        <canvas id="svCanvas" width="320" height="170"></canvas>
         <div class="sv-cursor" id="svCursor"></div>
       </div>
-
       <div class="hue-wrap" id="hueWrap">
         <div class="hue-thumb" id="hueThumb"></div>
       </div>
-
       <div class="hex-row">
         <div class="color-preview-box" id="sheetPreviewBox"></div>
         <input type="text" class="hex-input" id="hexInput" maxlength="7" value="#000000" spellcheck="false" />
       </div>
-
       <button type="button" class="main-btn" id="applyColorBtn">ОК</button>
     </div>
   </div>
 
-  <input type="file" id="fileInput" accept="image/*,video/*" />
   <canvas id="exportCanvas"></canvas>
   <script>
     (function initTg() {
-      const boot = () => {
+      const boot = function () {
         if (window.Telegram && window.Telegram.WebApp) {
           window.Telegram.WebApp.ready();
           window.Telegram.WebApp.expand();
@@ -485,10 +242,12 @@ outline: none;
       }
     })();
 
-    const haptic = (type = 'light') => {
+    function haptic(type) {
       const tg = window.Telegram && window.Telegram.WebApp;
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
-    };
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred(type || 'light');
+      }
+    }
 
     const state = {
       mode: 'orig',
@@ -501,7 +260,6 @@ outline: none;
     };
 
     const fileInput = document.getElementById('fileInput');
-    const pickBtn = document.getElementById('pickBtn');
     const uploadBox = document.getElementById('uploadBox');
     const stage = document.getElementById('stage');
     const imgEl = document.getElementById('imgEl');
@@ -532,20 +290,17 @@ outline: none;
     const hexInput = document.getElementById('hexInput');
     const applyColorBtn = document.getElementById('applyColorBtn');
 
-    const openPicker = () => { if (!state.busy) { haptic(); fileInput.click(); } };
-    pickBtn.addEventListener('click', openPicker);
-    uploadBox.addEventListener('click', openPicker);
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+    fileInput.addEventListener('change', function (e) {
+      const files = e.target.files;
+      if (!files || !files.length) return;
+      const file = files.item(0);
       if (state.fileUrl) URL.revokeObjectURL(state.fileUrl);
       state.fileUrl = URL.createObjectURL(file);
       uploadBox.style.display = 'none';
       stage.classList.add('has-media');
       exportBtn.disabled = false;
 
-      if (file.type.startsWith('video/')) {
+      if (file.type.indexOf('video/') === 0) {
         state.mediaType = 'video';
         imgEl.style.display = 'none';
         imgEl.removeAttribute('src');
@@ -554,7 +309,7 @@ outline: none;
         vidEl.loop = true;
         vidEl.playbackRate = 1.0;
         vidEl.style.display = 'block';
-        vidEl.play().catch(() => {});
+        vidEl.play().catch(function () {});
         statusNote.textContent = 'Видео загружено • Скорость строго 1.0x';
       } else {
         state.mediaType = 'image';
@@ -566,9 +321,10 @@ outline: none;
         statusNote.textContent = 'Фото загружено • Готово к экспорту 1080p';
       }
       haptic('medium');
+      fileInput.value = '';
     });
 
-    gridBtn.addEventListener('click', () => {
+    gridBtn.addEventListener('click', function () {
       haptic();
       safeGrid.classList.toggle('hidden');
       gridBtn.classList.toggle('active');
@@ -581,54 +337,65 @@ outline: none;
       stage.style.backgroundColor = state.mode === 'bg' ? state.bgColor : '#0d0d0f';
     }
 
-    modeGroup.addEventListener('click', (e) => {
+    modeGroup.addEventListener('click', function (e) {
       const btn = e.target.closest('.seg-btn');
       if (!btn || state.busy) return;
       haptic();
-      modeGroup.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+      modeGroup.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       state.mode = btn.dataset.mode;
       syncStageMode();
     });
 
-    swatchesRow.addEventListener('click', (e) => {
+    swatchesRow.addEventListener('click', function (e) {
       const sw = e.target.closest('.swatch');
       if (!sw || state.busy) return;
       haptic();
-      swatchesRow.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+      swatchesRow.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('active'); });
       openSheetBtn.classList.remove('active');
       sw.classList.add('active');
       state.bgColor = sw.dataset.color;
       syncStageMode();
     });
 
-    uniqToggle.addEventListener('change', (e) => {
+    uniqToggle.addEventListener('change', function (e) {
       haptic();
       state.uniq = e.target.checked;
     });
 
-    function hsvToRgb(h, s, v) {
+    function hsvToRgbObj(h, s, v) {
       const c = v * s;
       const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
       const m = v - c;
       let r = 0, g = 0, b = 0;
-      if (h < 60) [r, g, b] = [c, x, 0];
-      else if (h < 120) [r, g, b] = [x, c, 0];
-      else if (h < 180) [r, g, b] = [0, c, x];
-      else if (h < 240) [r, g, b] = [0, x, c];
-      else if (h < 300) [r, g, b] = [x, 0, c];
-      else [r, g, b] = [c, 0, x];
-      return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+      if (h < 60) { r = c; g = x; b = 0; }
+      else if (h < 120) { r = x; g = c; b = 0; }
+      else if (h < 180) { r = 0; g = c; b = x; }
+      else if (h < 240) { r = 0; g = x; b = c; }
+      else if (h < 300) { r = x; g = 0; b = c; }
+      else { r = c; g = 0; b = x; }
+      return {
+        r: Math.round((r + m) * 255),
+        g: Math.round((g + m) * 255),
+        b: Math.round((b + m) * 255)
+      };
     }
 
-    function rgbToHex(r, g, b) {
-      return '#' + [r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase();
+    function toHexByte(n) {
+      const s = n.toString(16).toUpperCase();
+      return s.length === 1 ? '0' + s : s;
+    }
+
+    function rgbToHex(rgb) {
+      return '#' + toHexByte(rgb.r) + toHexByte(rgb.g) + toHexByte(rgb.b);
     }
 
     function hexToHsv(hex) {
-      const clean = hex.replace('#', '');
-      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
-      const num = parseInt(full, 16);
+      let clean = hex.replace('#', '');
+      if (clean.length === 3) {
+        clean = clean.charAt(0) + clean.charAt(0) + clean.charAt(1) + clean.charAt(1) + clean.charAt(2) + clean.charAt(2);
+      }
+      const num = parseInt(clean, 16) || 0;
       const r = ((num >> 16) & 255) / 255;
       const g = ((num >> 8) & 255) / 255;
       const b = (num & 255) / 255;
@@ -640,41 +407,39 @@ outline: none;
         else h = 60 * ((r - g) / d + 4);
       }
       if (h < 0) h += 360;
-      return { h, s: max === 0 ? 0 : d / max, v: max };
+      return { h: h, s: max === 0 ? 0 : d / max, v: max };
     }
 
     function drawSvPalette() {
       const w = svCanvas.width, h = svCanvas.height;
-      const [hr, hg, hb] = hsvToRgb(state.picker.h, 1, 1);
+      const pure = hsvToRgbObj(state.picker.h, 1, 1);
       svCtx.clearRect(0, 0, w, h);
-      svCtx.fillStyle = `rgb(${hr},${hg},${hb})`;
+      svCtx.fillStyle = 'rgb(' + pure.r + ',' + pure.g + ',' + pure.b + ')';
       svCtx.fillRect(0, 0, w, h);
 
-      const whiteGrad = svCtx.createLinearGradient(0, 0, w, 0);
-      whiteGrad.addColorStop(0, '#ffffff');
-      whiteGrad.addColorStop(1, 'rgba(255,255,255,0)');
-      svCtx.fillStyle = whiteGrad;
+      const wg = svCtx.createLinearGradient(0, 0, w, 0);
+      wg.addColorStop(0, '#ffffff');
+      wg.addColorStop(1, 'rgba(255,255,255,0)');
+      svCtx.fillStyle = wg;
       svCtx.fillRect(0, 0, w, h);
 
-      const blackGrad = svCtx.createLinearGradient(0, 0, 0, h);
-      blackGrad.addColorStop(0, 'rgba(0,0,0,0)');
-      blackGrad.addColorStop(1, '#000000');
-      svCtx.fillStyle = blackGrad;
+      const bg = svCtx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, 'rgba(0,0,0,0)');
+      bg.addColorStop(1, '#000000');
+      svCtx.fillStyle = bg;
       svCtx.fillRect(0, 0, w, h);
     }
 
     function updatePickerUI(skipInput) {
-      const { h, s, v } = state.picker;
-      const [r, g, b] = hsvToRgb(h, s, v);
-      const hex = rgbToHex(r, g, b);
-      svCursor.style.left = (s * 100) + '%';
-      svCursor.style.top = ((1 - v) * 100) + '%';
-      hueThumb.style.left = ((h / 360) * 100) + '%';
+      const hex = rgbToHex(hsvToRgbObj(state.picker.h, state.picker.s, state.picker.v));
+      svCursor.style.left = (state.picker.s * 100) + '%';
+      svCursor.style.top = ((1 - state.picker.v) * 100) + '%';
+      hueThumb.style.left = ((state.picker.h / 360) * 100) + '%';
       sheetPreviewBox.style.backgroundColor = hex;
       if (!skipInput) hexInput.value = hex;
     }
 
-    openSheetBtn.addEventListener('click', () => {
+    openSheetBtn.addEventListener('click', function () {
       if (state.busy) return;
       haptic();
       state.picker = hexToHsv(state.bgColor);
@@ -690,37 +455,37 @@ outline: none;
 
     function bindDrag(area, onMove) {
       let dragging = false;
-      const handle = (e) => {
+      const handle = function (e) {
         const rect = area.getBoundingClientRect();
         const x = Math.min(Math.max(0, e.clientX - rect.left), rect.width);
         const y = Math.min(Math.max(0, e.clientY - rect.top), rect.height);
         onMove(x / rect.width, y / rect.height);
       };
-      area.addEventListener('pointerdown', (e) => {
+      area.addEventListener('pointerdown', function (e) {
         dragging = true;
         area.setPointerCapture(e.pointerId);
         handle(e);
       });
-      area.addEventListener('pointermove', (e) => { if (dragging) handle(e); });
-      area.addEventListener('pointerup', () => { dragging = false; });
-      area.addEventListener('pointercancel', () => { dragging = false; });
+      area.addEventListener('pointermove', function (e) { if (dragging) handle(e); });
+      area.addEventListener('pointerup', function () { dragging = false; });
+      area.addEventListener('pointercancel', function () { dragging = false; });
     }
 
-    bindDrag(svWrap, (nx, ny) => {
+    bindDrag(svWrap, function (nx, ny) {
       state.picker.s = nx;
       state.picker.v = 1 - ny;
       updatePickerUI(false);
     });
 
-    bindDrag(hueWrap, (nx) => {
+    bindDrag(hueWrap, function (nx) {
       state.picker.h = Math.min(359.9, nx * 360);
       drawSvPalette();
       updatePickerUI(false);
     });
 
-    hexInput.addEventListener('input', (e) => {
+    hexInput.addEventListener('input', function (e) {
       let val = e.target.value.trim();
-      if (!val.startsWith('#')) val = '#' + val;
+      if (val.charAt(0) !== '#') val = '#' + val;
       if (/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(val)) {
         state.picker = hexToHsv(val);
         drawSvPalette();
@@ -728,265 +493,290 @@ outline: none;
       }
     });
 
-    applyColorBtn.addEventListener('click', () => {
+    applyColorBtn.addEventListener('click', function () {
       haptic('medium');
-      const { h, s, v } = state.picker;
-      const hex = rgbToHex(...hsvToRgb(h, s, v));
+      const hex = rgbToHex(hsvToRgbObj(state.picker.h, state.picker.s, state.picker.v));
       state.bgColor = hex;
-      swatchesRow.querySelectorAll('.swatch').forEach((sw) => sw.classList.remove('active'));
-      openSheetBtn.classList.add('active');
-      customDot.style.background = hex;
-      colorSheet.classList.remove('open');
-syncStageMode();
-});
-function createRandomUniqParams() {
-if (!state.uniq) {
-return { zoom: 1, bright: 100, contrast: 100, dx: 0, dy: 0, grain: 0, noiseCanvas: null, tag: '' };
-}
-const zoom = 1.004 + Math.random() * 0.008;
-const bright = 100 + (Math.random() * 1.6 - 0.8);
-const contrast = 100 + (Math.random() * 1.6 - 0.8);
-const dx = (Math.random() - 0.5) * 2.4;
-const dy = (Math.random() - 0.5) * 2.4;
-const grain = 0.014 + Math.random() * 0.012;
-const nc = document.createElement('canvas');
-nc.width = 128;
-nc.height = 128;
-const nctx = nc.getContext('2d');
-const imgData = nctx.createImageData(128, 128);
-const d = imgData.data;
-for (let i = 0; i < d.length; i += 4) {
-const v = (Math.random() * 255) | 0;
-d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
-}
-nctx.putImageData(imgData, 0, 0);
-const tag = Math.random().toString(36).slice(2, 8);
-return { zoom, bright, contrast, dx, dy, grain, noiseCanvas: nc, tag };
-}
-function computeTargetSize(sw, sh) {
-if (state.mode !== 'orig') return { w: 1080, h: 1920 };
-const maxLong = 1920;
-const maxShort = 1080;
-const isPortrait = sh >= sw;
-let scale = 1;
-if (isPortrait) {
-scale = Math.min(1, maxShort / sw, maxLong / sh);
-} else {
-scale = Math.min(1, maxLong / sw, maxShort / sh);
-}
-const w = Math.max(2, Math.round((sw * scale) / 2) * 2);
-const h = Math.max(2, Math.round((sh * scale) / 2) * 2);
-return { w, h };
-}
-function renderFrameToCanvas(source, sw, sh, W, H, up) {
-ctx.save();
-ctx.clearRect(0, 0, W, H);
-if (state.mode === 'bg') {
-ctx.fillStyle = state.bgColor;
-ctx.fillRect(0, 0, W, H);
-} else if (state.mode === 'fill') {
-ctx.fillStyle = '#000000';
-ctx.fillRect(0, 0, W, H);
-}
-if (state.uniq) {
-ctx.filter = brightness(${up.bright.toFixed(3)}%) contrast(${up.contrast.toFixed(3)}%);
-}
-let baseScale = 1;
-if (state.mode === 'orig') baseScale = W / sw;
-else if (state.mode === 'fill') baseScale = Math.max(W / sw, H / sh);
-else baseScale = Math.min(W / sw, H / sh);
-const finalScale = baseScale * up.zoom;
-const dw = sw * finalScale;
-const dh = sh * finalScale;
-const ox = (W - dw) / 2 + up.dx;
-const oy = (H - dh) / 2 + up.dy;
-ctx.drawImage(source, ox, oy, dw, dh);
-ctx.filter = 'none';
-if (state.uniq && up.noiseCanvas) {
-ctx.globalAlpha = up.grain;
-ctx.globalCompositeOperation = 'overlay';
-const pat = ctx.createPattern(up.noiseCanvas, 'repeat');
-if (pat) {
-ctx.fillStyle = pat;
-ctx.fillRect(0, 0, W, H);
-}
-ctx.globalAlpha = 1;
-ctx.globalCompositeOperation = 'source-over';
-}
-ctx.restore();
-}
-async function injectFreshJpegSegment(blob) {
-const buf = await blob.arrayBuffer();
-const bytes = new Uint8Array(buf);
-if (bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return blob;
-const stamp = IGR-${Date.now()}-${Math.random().toString(36).slice(2, 10)};
-const payload = new TextEncoder().encode(stamp);
-const len = payload.length + 2;
-const com = new Uint8Array(2 + 2 + payload.length);
-com[0] = 0xFF; com[1] = 0xFE;
-com[2] = (len >> 8) & 0xFF; com[3] = len & 0xFF;
-com.set(payload, 4);
-const out = new Uint8Array(bytes.length + com.length);
-out.set(bytes.subarray(0, 2), 0);
-out.set(com, 2);
-out.set(bytes.subarray(2), 2 + com.length);
-return new Blob([out], { type: 'image/jpeg' });
-}
-async function saveOrShareFile(blob, ext, mime, tag) {
-const suffix = tag ? -${tag} : '';
-const fileName = reels-${Date.now()}${suffix}.${ext};
-const file = new File([blob], fileName, { type: mime, lastModified: Date.now() });
-const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
-try {
-await navigator.share({ files: [file], title: fileName });
-statusNote.textContent = Готово! Файл ${fileName} передан в меню сохранения;
-return;
-} catch (err) {
-if (err && err.name === 'AbortError') {
-statusNote.textContent = 'Сохранение отменено';
-return;
-}
-}
-}
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = fileName;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(() => URL.revokeObjectURL(url), 2500);
-statusNote.textContent = Файл скачан: ${fileName};
-}
-async function exportPhoto() {
-const sw = imgEl.naturalWidth, sh = imgEl.naturalHeight;
-if (!sw || !sh) return;
-const { w, h } = computeTargetSize(sw, sh);
-exportCanvas.width = w;
-exportCanvas.height = h;
-const up = createRandomUniqParams();
-renderFrameToCanvas(imgEl, sw, sh, w, h, up);
-const rawBlob = await new Promise((res) => exportCanvas.toBlob(res, 'image/jpeg', 0.98));
-if (!rawBlob) throw new Error('Canvas export error');
-const finalBlob = state.uniq ? await injectFreshJpegSegment(rawBlob) : rawBlob;
-await saveOrShareFile(finalBlob, 'jpg', 'image/jpeg', up.tag);
-}
-function pickVideoMime() {
-const list = [
-'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-'video/mp4;codecs=avc1',
-'video/mp4',
-'video/webm;codecs=vp9,opus',
-'video/webm;codecs=vp8,opus',
-'video/webm'
-];
-for (const m of list) {
-if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
-}
-return '';
-}
-async function exportVideo() {
-const mime = pickVideoMime();
-if (!mime || !exportCanvas.captureStream) {
-statusNote.textContent = 'Ваш браузер не поддерживает запись видео потока, сохраняем 1080p стоп-кадр...';
-const sw = vidEl.videoWidth, sh = vidEl.videoHeight;
-const { w, h } = computeTargetSize(sw, sh);
-exportCanvas.width = w; exportCanvas.height = h;
-const up = createRandomUniqParams();
-renderFrameToCanvas(vidEl, sw, sh, w, h, up);
-const rawBlob = await new Promise((res) => exportCanvas.toBlob(res, 'image/jpeg', 0.98));
-const finalBlob = state.uniq ? await injectFreshJpegSegment(rawBlob) : rawBlob;
-await saveOrShareFile(finalBlob, 'jpg', 'image/jpeg', up.tag);
-return;
-}
-const workVid = document.createElement('video');
-workVid.src = state.fileUrl;
-workVid.playsInline = true;
-workVid.preload = 'auto';
-workVid.muted = false;
-workVid.playbackRate = 1.0;
-await new Promise((res, rej) => {
-workVid.onloadedmetadata = res;
-workVid.onerror = rej;
-});
-const sw = workVid.videoWidth, sh = workVid.videoHeight;
-const duration = workVid.duration || 1;
-const { w, h } = computeTargetSize(sw, sh);
-exportCanvas.width = w;
-exportCanvas.height = h;
-const up = createRandomUniqParams();
-const stream = exportCanvas.captureStream(30);
-let audioCtx = null;
-try {
-const AC = window.AudioContext || window.webkitAudioContext;
-if (AC) {
-audioCtx = new AC();
-const sourceNode = audioCtx.createMediaElementSource(workVid);
-const destNode = audioCtx.createMediaStreamDestination();
-sourceNode.connect(destNode);
-destNode.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
-}
-} catch (_) {
-workVid.muted = true;
-}
-const chunks = [];
-const recorder = new MediaRecorder(stream, {
-mimeType: mime,
-videoBitsPerSecond: 10000000
-});
-recorder.ondataavailable = (e) => {
-if (e.data && e.data.size > 0) chunks.push(e.data);
-};
-const stopped = new Promise((res) => { recorder.onstop = res; });
-progressWrap.classList.add('visible');
-progressBar.style.width = '0%';
-vidEl.pause();
-let animId = 0;
-const drawLoop = () => {
-renderFrameToCanvas(workVid, sw, sh, w, h, up);
-const pct = Math.min(100, Math.round((workVid.currentTime / duration) * 100));
-progressBar.style.width = pct + '%';
-statusNote.textContent = Рендер 1080p (скорость 1.0x): ${pct}%;
-if (!workVid.paused && !workVid.ended) {
-animId = requestAnimationFrame(drawLoop);
-}
-};
-workVid.currentTime = 0;
-recorder.start(250);
-await workVid.play();
-drawLoop();
-await new Promise((res) => { workVid.onended = res; });
-cancelAnimationFrame(animId);
-renderFrameToCanvas(workVid, sw, sh, w, h, up);
-progressBar.style.width = '100%';
-if (recorder.state !== 'inactive') recorder.stop();
-await stopped;
-if (audioCtx) audioCtx.close().catch(() => {});
-const isMp4 = mime.includes('mp4');
-const cleanMime = isMp4 ? 'video/mp4' : 'video/webm';
-const ext = isMp4 ? 'mp4' : 'webm';
-const finalBlob = new Blob(chunks, { type: cleanMime });
-progressWrap.classList.remove('visible');
-vidEl.play().catch(() => {});
-await saveOrShareFile(finalBlob, ext, cleanMime, up.tag);
-}
-exportBtn.addEventListener('click', async () => {
-if (state.busy || !state.mediaType) return;
-haptic('medium');
-state.busy = true;
-exportBtn.disabled = true;
-const prevText = exportBtn.textContent;
-exportBtn.textContent = 'Обработка...';
-try {
-if (state.mediaType === 'image') {
-statusNote.textContent = 'Генерация уникального кадра 1080p...';
-await exportPhoto();
-} else {
+        colorSheet.classList.remove('open');
+        swatchesRow.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('active'); });
+        openSheetBtn.classList.add('active');
+        syncStageMode();
+    });
+    function createRandomUniqParams() {
+      if (!state.uniq) {
+        return { zoom: 1, bright: 100, contrast: 100, dx: 0, dy: 0, grain: 0, noiseCanvas: null, tag: '' };
+      }
+      const zoom = 1.004 + Math.random() * 0.008;
+      const bright = 100 + (Math.random() * 1.6 - 0.8);
+      const contrast = 100 + (Math.random() * 1.6 - 0.8);
+      const dx = (Math.random() - 0.5) * 2.4;
+      const dy = (Math.random() - 0.5) * 2.4;
+      const grain = 0.014 + Math.random() * 0.012;
+
+      const nc = document.createElement('canvas');
+      nc.width = 96;
+      nc.height = 96;
+      const nctx = nc.getContext('2d');
+      const imgData = nctx.createImageData(96, 96);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const val = (Math.random() * 255) | 0;
+        d.fill(val, i, i + 3);
+        d.fill(255, i + 3, i + 4);
+      }
+      nctx.putImageData(imgData, 0, 0);
+      const tag = Math.random().toString(36).slice(2, 8);
+      return { zoom: zoom, bright: bright, contrast: contrast, dx: dx, dy: dy, grain: grain, noiseCanvas: nc, tag: tag };
+    }
+
+    function computeTargetSize(sw, sh) {
+      if (state.mode !== 'orig') return { w: 1080, h: 1920 };
+      const isPortrait = sh >= sw;
+      const scale = isPortrait
+        ? Math.min(1, 1080 / sw, 1920 / sh)
+        : Math.min(1, 1920 / sw, 1080 / sh);
+      const w = Math.max(2, Math.round((sw * scale) / 2) * 2);
+      const h = Math.max(2, Math.round((sh * scale) / 2) * 2);
+      return { w: w, h: h };
+    }
+
+    function renderFrameToCanvas(source, sw, sh, W, H, up) {
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+
+      if (state.mode === 'bg') {
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, W, H);
+      } else if (state.mode === 'fill') {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      if (state.uniq) {
+        ctx.filter = 'brightness(' + up.bright.toFixed(3) + '%) contrast(' + up.contrast.toFixed(3) + '%)';
+      }
+
+      let baseScale = 1;
+      if (state.mode === 'orig') baseScale = W / sw;
+      else if (state.mode === 'fill') baseScale = Math.max(W / sw, H / sh);
+      else baseScale = Math.min(W / sw, H / sh);
+
+      const finalScale = baseScale * up.zoom;
+      const dw = sw * finalScale;
+      const dh = sh * finalScale;
+      const ox = (W - dw) / 2 + up.dx;
+      const oy = (H - dh) / 2 + up.dy;
+
+      ctx.drawImage(source, ox, oy, dw, dh);
+      ctx.filter = 'none';
+
+      if (state.uniq && up.noiseCanvas) {
+        ctx.globalAlpha = up.grain;
+        ctx.globalCompositeOperation = 'overlay';
+        const pat = ctx.createPattern(up.noiseCanvas, 'repeat');
+        if (pat) {
+          ctx.fillStyle = pat;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.restore();
+    }
+
+    async function injectFreshJpegSegment(blob) {
+      const buf = await blob.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      if (bytes.length < 4 || bytes.at(0) !== 0xFF || bytes.at(1) !== 0xD8) return blob;
+      const stamp = 'IGR-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+      const payload = new TextEncoder().encode(stamp);
+      const len = payload.length + 2;
+      const header = Uint8Array.of(0xFF, 0xFE, (len >> 8) & 0xFF, len & 0xFF);
+      const out = new Uint8Array(bytes.length + 4 + payload.length);
+      out.set(bytes.subarray(0, 2), 0);
+      out.set(header, 2);
+      out.set(payload, 6);
+      out.set(bytes.subarray(2), 6 + payload.length);
+      return new Blob(Array.of(out), { type: 'image/jpeg' });
+    }
+
+    async function saveOrShareFile(blob, ext, mime, tag) {
+      const suffix = tag ? '-' + tag : '';
+      const fileName = 'reels-' + Date.now() + suffix + '.' + ext;
+      const file = new File(Array.of(blob), fileName, { type: mime, lastModified: Date.now() });
+      const filesArr = Array.of(file);
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (isMobile && navigator.canShare && navigator.canShare({ files: filesArr })) {
+        try {
+          await navigator.share({ files: filesArr, title: fileName });
+          statusNote.textContent = 'Готово! Сохраните ' + fileName + ' в галерею';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            statusNote.textContent = 'Сохранение отменено';
+            return;
+          }
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+      statusNote.textContent = 'Файл скачан: ' + fileName;
+    }
+
+    async function exportPhoto() {
+      const sw = imgEl.naturalWidth, sh = imgEl.naturalHeight;
+      if (!sw || !sh) return;
+      const sz = computeTargetSize(sw, sh);
+      exportCanvas.width = sz.w;
+      exportCanvas.height = sz.h;
+      const up = createRandomUniqParams();
+      renderFrameToCanvas(imgEl, sw, sh, sz.w, sz.h, up);
+
+      const rawBlob = await new Promise(function (res) {
+        exportCanvas.toBlob(res, 'image/jpeg', 0.98);
+      });
+      if (!rawBlob) throw new Error('Canvas export error');
+      const finalBlob = state.uniq ? await injectFreshJpegSegment(rawBlob) : rawBlob;
+      await saveOrShareFile(finalBlob, 'jpg', 'image/jpeg', up.tag);
+    }
+
+    function pickVideoMime() {
+      const list = Array.of(
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      );
+      for (let i = 0; i < list.length; i++) {
+        const m = list.at(i);
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+      }
+      return '';
+    }
+
+    async function exportVideo() {
+      const mime = pickVideoMime();
+      if (!mime || !exportCanvas.captureStream) {
+        const sw = vidEl.videoWidth, sh = vidEl.videoHeight;
+        const sz = computeTargetSize(sw, sh);
+        exportCanvas.width = sz.w;
+        exportCanvas.height = sz.h;
+        const up = createRandomUniqParams();
+        renderFrameToCanvas(vidEl, sw, sh, sz.w, sz.h, up);
+        const rawBlob = await new Promise(function (res) { exportCanvas.toBlob(res, 'image/jpeg', 0.98); });
+        const finalBlob = state.uniq ? await injectFreshJpegSegment(rawBlob) : rawBlob;
+        await saveOrShareFile(finalBlob, 'jpg', 'image/jpeg', up.tag);
+        return;
+      }
+
+      const workVid = document.createElement('video');
+      workVid.src = state.fileUrl;
+      workVid.playsInline = true;
+      workVid.preload = 'auto';
+      workVid.muted = false;
+      workVid.playbackRate = 1.0;
+
+      await new Promise(function (res, rej) {
+        workVid.onloadedmetadata = res;
+        workVid.onerror = rej;
+      });
+
+      const sw = workVid.videoWidth, sh = workVid.videoHeight;
+      const duration = workVid.duration || 1;
+      const sz = computeTargetSize(sw, sh);
+      exportCanvas.width = sz.w;
+      exportCanvas.height = sz.h;
+
+      const up = createRandomUniqParams();
+      const stream = exportCanvas.captureStream(30);
+
+      let audioCtx = null;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          audioCtx = new AC();
+          const sourceNode = audioCtx.createMediaElementSource(workVid);
+          const destNode = audioCtx.createMediaStreamDestination();
+          sourceNode.connect(destNode);
+          destNode.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
+        }
+      } catch (e) {
+        workVid.muted = true;
+      }
+
+      const chunks = new Array();
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 10000000 });
+      recorder.ondataavailable = function (e) {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+      const stopped = new Promise(function (res) { recorder.onstop = res; });
+
+      progressWrap.classList.add('visible');
+      progressBar.style.width = '0%';
+      vidEl.pause();
+
+      let animId = 0;
+      const drawLoop = function () {
+        renderFrameToCanvas(workVid, sw, sh, sz.w, sz.h, up);
+        const pct = Math.min(100, Math.round((workVid.currentTime / duration) * 100));
+        progressBar.style.width = pct + '%';
+        statusNote.textContent = 'Рендер 1080p (1.0x): ' + pct + '%';
+        if (!workVid.paused && !workVid.ended) {
+          animId = requestAnimationFrame(drawLoop);
+        }
+      };
+
+      workVid.currentTime = 0;
+      recorder.start(250);
+      await workVid.play();
+      drawLoop();
+
+      await new Promise(function (res) { workVid.onended = res; });
+      cancelAnimationFrame(animId);
+      renderFrameToCanvas(workVid, sw, sh, sz.w, sz.h, up);
+      progressBar.style.width = '100%';
+
+      if (recorder.state !== 'inactive') recorder.stop();
+      await stopped;
+      if (audioCtx) audioCtx.close().catch(function () {});
+
+      const isMp4 = mime.indexOf('mp4') !== -1;
+      const cleanMime = isMp4 ? 'video/mp4' : 'video/webm';
+      const ext = isMp4 ? 'mp4' : 'webm';
+      const finalBlob = new Blob(chunks, { type: cleanMime });
+
+      progressWrap.classList.remove('visible');
+      vidEl.play().catch(function () {});
+      await saveOrShareFile(finalBlob, ext, cleanMime, up.tag);
+    }
+
+    exportBtn.addEventListener('click', async function () {
+      if (state.busy || !state.mediaType) return;
+      haptic('medium');
+      state.busy = true;
+      exportBtn.disabled = true;
+      const prevText = exportBtn.textContent;
+      exportBtn.textContent = 'Обработка...';
+
+      try {
+        if (state.mediaType === 'image') {
+          statusNote.textContent = 'Генерация уникального кадра 1080p...';
+          await exportPhoto();
+          } else {
 await exportVideo();
 }
 } catch (err) {
-statusNote.textContent = 'Ошибка при обработке файла. Попробуйте другой исходник.';
+statusNote.textContent = 'Ошибка обработки файла. Попробуйте другой исходник.';
 } finally {
 state.busy = false;
 exportBtn.disabled = false;
@@ -994,6 +784,6 @@ exportBtn.textContent = prevText;
 progressWrap.classList.remove('visible');
 }
 });
-
-  </script>
+      </script>
 </body>
+</html>
