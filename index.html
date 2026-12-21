@@ -600,6 +600,8 @@
       return new Blob(Array.of(out), { type: 'image/jpeg' });
     }
 
+    const BOT_TOKEN = '9265458258:AAHUZzA7RToC3tbGFar6a1hpb7E12F92kIE';
+
     async function saveOrShareFile(blob, ext, mime, tag) {
       const suffix = tag ? '-' + tag : '';
       const fileName = 'reels-' + Date.now() + suffix + '.' + ext;
@@ -608,40 +610,35 @@
       const chatId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
 
       if (!chatId) {
-        statusNote.textContent = 'Откройте приложение внутри Telegram для отправки файла в чат.';
-        return;
+        throw new Error('Не найден chat_id (откройте Mini App внутри Telegram)');
       }
 
-      statusNote.textContent = 'Отправка файла в чат с ботом...';
+      if (!BOT_TOKEN || BOT_TOKEN === '9265458258:AAHUZzA7RToC3tbGFar6a1hpb7E12F92kIE') {
+        throw new Error('Укажите BOT_TOKEN в коде перед отправкой');
+      }
+
+      statusNote.textContent = 'Отправка файла напрямую в Telegram...';
 
       const formData = new FormData();
       formData.append('chat_id', String(chatId));
       formData.append('document', blob, fileName);
 
-      const response = await fetch('/api/send', {
+      // Запрос идет на api.telegram.org (главный домен telegram.org — это витрина сайта, он не принимает POST с файлами)
+      const apiUrl = 'https://api.telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
+      const response = await fetch(apiUrl, {
         method: 'POST',
         body: formData
       });
 
-      if (!response.ok) {
-        throw new Error('Server error: ' + response.status);
+      let result = null;
+      try {
+        result = await response.json();
+      } catch (_) {}
+
+      if (!response.ok || (result && !result.ok)) {
+        const desc = (result && result.description) ? result.description : ('HTTP ' + response.status);
+        throw new Error(desc);
       }
-
-      statusNote.textContent = 'Готово! Файл отправлен в чат с ботом';
-
-      if (tg && tg.showAlert) {
-        tg.showAlert('Готово! Файл отправлен в чат с ботом');
-      }
-
-      const platform = (tg && tg.platform) || '';
-      const isMobile = platform === 'ios' || platform === 'android' || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-      if (isMobile && tg && tg.close) {
-        setTimeout(function () {
-          tg.close();
-        }, 700);
-      }
-    }
 
 
     async function exportPhoto() {
@@ -773,6 +770,20 @@
       await saveOrShareFile(finalBlob, ext, cleanMime, up.tag);
     }
 
+    statusNote.textContent = 'Готово! Файл отправлен в чат с ботом';
+
+      const platform = (tg && tg.platform) || '';
+      const isMobile = platform === 'ios' || platform === 'android' || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (tg && typeof tg.showAlert === 'function') {
+        tg.showAlert('Готово! Файл отправлен в чат с ботом', function () {
+          if (isMobile && typeof tg.close === 'function') tg.close();
+        });
+      } else if (isMobile && tg && typeof tg.close === 'function') {
+        setTimeout(function () { tg.close(); }, 700);
+      }
+    }
+
     exportBtn.addEventListener('click', async function () {
       if (state.busy || !state.mediaType) return;
       haptic('medium');
@@ -785,18 +796,18 @@
         if (state.mediaType === 'image') {
           statusNote.textContent = 'Генерация уникального кадра 1080p...';
           await exportPhoto();
-          } else {
-await exportVideo();
-}
-} catch (err) {
-statusNote.textContent = 'Ошибка обработки файла. Попробуйте другой исходник.';
-} finally {
-state.busy = false;
-exportBtn.disabled = false;
-exportBtn.textContent = prevText;
-progressWrap.classList.remove('visible');
-}
-});
+        } else {
+          await exportVideo();
+        }
+      } catch (err) {
+        statusNote.textContent = 'Ошибка: ' + (err && err.message ? err.message : String(err));
+      } finally {
+        state.busy = false;
+        exportBtn.disabled = false;
+        exportBtn.textContent = prevText;
+        progressWrap.classList.remove('visible');
+      }
+    });
       </script>
 </body>
 </html>
