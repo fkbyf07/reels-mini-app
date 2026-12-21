@@ -621,6 +621,7 @@
 
       const formData = new FormData();
       formData.append('chat_id', String(chatId));
+      formData.append('document', blob, fileName);
       formData.append('disable_content_type_detection', 'true');
 
 
