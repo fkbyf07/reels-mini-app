@@ -623,7 +623,7 @@
       formData.append('chat_id', String(chatId));
       formData.append('document', blob, fileName);
 
-      const apiUrl = 'https://telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
+      const apiUrl = 'https://api.telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
       const response = await fetch(apiUrl, {
         method: 'POST',
         body: formData
